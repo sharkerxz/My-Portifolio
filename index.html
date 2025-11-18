@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tim Tech | Innovative Digital Solutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">Tim<span>Tech</span></div>
+            <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu()">☰</button>
+            <ul id="main-nav">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="slide s1 show"></div>
+        <div class="slide s2"></div>
+        <div class="slide s3"></div>
+        <div class="slide s4"></div>
+
+        <div class="hero-content">
+            <h1>Welcome to Tim Tech</h1>
+            <p style="color: white;">Creating Innovative Digital Experiences that Inspire and Empower</p>
+            <a href="https://wa.me/2348101792969" target="_blank" aria-label="WhatsApp">
+            <button>Get Started</button>
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>About Tim Tech</h2>
+        <section class="about-section">
+            <img src="asset/images/timmy.jpg" alt="CEO Photo" />
+            <div class="about-content">
+                <h2>Ajisefinni Timileyin Miracle</h2>
+                <h3>CEO, Timtech</h3>
+                <div class="stars">★★★★★</div>
+            </div>
+        </section>
+        <p>Tim Tech is a forward-thinking digital solutions company that specializes in creating elegant and
+            high-performing
+            websites, web applications, and software solutions. We combine creativity with technology to deliver
+            innovative
+            results that help businesses grow and stand out in the digital world.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2>My Skills</h2>
+        <div class="skills-wrap">
+            <div class="skills">
+                <div class="skill-card skill-card1">
+                    <div class="skill-body">
+                        <h2 class="skillh2">Web Design</h2>
+                    </div>
+                </div>
+
+                <div class="skill-card skill-card2">
+                    <div class="skill-body">
+                        <h2 class="skillh2">Frontend Development</h2>
+                    </div>
+                </div>
+
+                <div class="skill-card skill-card3">
+                    <div class="skill-body">
+                        <h2 class="skillh2">Backend Development</h2>
+                    </div>
+                </div>
+
+                <div class="skill-card skill-card4">
+                    <div class="skill-body">
+                        <h2 class="skillh2">UI/UX Design</h2>
+                    </div>
+                </div>
+
+                <div class="skill-card skill-card5">
+                    <div class="skill-body">
+                        <h2 class="skillh2">SEO Optimization</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <h2>Recent Projects</h2>
+        <div class="projects-wrap">
+            <div class="projects">
+                <div class="project">
+                    <img src="asset/images/modern-website-design.jpg" alt="Project 1">
+                    <h3>Modern Business Website</h3>
+                </div>
+                <div class="project">
+                    <img src="asset/images/ecommerce.png" alt="Project 2">
+                    <h3>E-commerce Platform</h3>
+                </div>
+                <div class="project">
+                    <img src="asset/images/portifolio_img.jpg" alt="Project 3">
+                    <h3>Portfolio Design</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <div id="contact">
+        <h2 class="conh2">Contact Us</h2>
+        <section class="hello">
+            <div class="contact-section">
+                <h2>Contact Me</h2>
+                <input type="text" id="name" placeholder="Enter your name">
+                <input type="text" id="username" placeholder="Enter your username">
+                <textarea id="message" rows="4" placeholder="Enter your message"></textarea>
+                <button onclick="sendToWhatsApp()">Send Message</button>
+                <p>Message will be sent to my WhatsApp directly 📱</p>
+            </div>
+            <div class="image-card" aria-hidden="true">
+                <img src="asset/images/portifolio_img.jpg" alt="Salad and juice" />
+            </div>
+        </section>
+    </div>
+
+
+    <!-- floating Whatsapp FAB -->
+    <a class="contact-fab" href="https://wa.me/2348101792969" target="_blank" aria-label="WhatsApp">
+        <img src="asset/images/whatsapp_img.png" alt="" class="contact-fabs">
+    </a>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <p>© 2025 Tim Tech | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // HERO slider (auto - 4 images)
+        (function () {
+            const slides = document.querySelectorAll('.hero .slide');
+            let idx = 0;
+            setInterval(() => {
+                slides[idx].classList.remove('show');
+                idx = (idx + 1) % slides.length;
+                slides[idx].classList.add('show');
+            }, 5000); // change every 5s
+        })();
+
+        // responsive menu toggle
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('show');
+        }
+
+        // send contact inputs to WhatsApp (opens chat with prefilled message)
+        function sendToWhatsApp() {
+            var name = document.getElementById('name').value.trim();
+            var username = document.getElementById('username').value.trim();
+            var message = document.getElementById('message').value.trim();
+
+            if (!name && !username && !message) {
+                alert('Please enter at least one field before sending.');
+                return;
+            }
+
+            var phone = '2348101792969'; // keep existing phone
+            var text = '';
+            if (name) text += 'Name: ' + name + '\n';
+            if (username) text += 'Username: ' + username + '\n';
+            if (message) text += 'Message: ' + message + '\n';
+
+            var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+            window.open(url, '_blank');
+        }
+
+        // ensure skill-thumb uses parent's background-image (for older browsers that may not inherit)
+        document.querySelectorAll('.skill-card').forEach(card => {
+            const bg = getComputedStyle(card).backgroundImage;
+            const thumb = card.querySelector('.skill-thumb');
+            if (bg && bg !== 'none') thumb.style.backgroundImage = bg;
+        });
+    </script>
+
+</body>
+
+</html>
